@@ -12,7 +12,7 @@ export type Employee = {
     firstName: string,
     lastName: string,
     passHash: string,
-    roles: Roles[],
+    role: Roles,
     hireDate: string,
     wagePerHour: number,
 }
@@ -21,7 +21,8 @@ export type SavedFiredEmployee = {
     _id: string,
     firstName: string,
     lastName: string,
-    roles: Roles[],
+    role: Roles,
+    hireDate: string,
     fireDate: string,
     wagePerHour: number,
 }
