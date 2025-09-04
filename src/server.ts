@@ -25,7 +25,9 @@ export const launchServer = () => {
     app.use(express.json());
     app.use(checkAccountById(configuration.checkIdRoutes));
     app.use(morgan("dev"));
-    app.use(morgan('combined', {stream: logStream}));
+    app.use(morgan("combined", { stream: logStream,
+        skip: (req, res) =>
+            (res.statusCode < 400 || res.statusCode === 403 || res.statusCode === 401), }));
 
     //=============Router=============
     app.use('/accounts', accountRouter)
