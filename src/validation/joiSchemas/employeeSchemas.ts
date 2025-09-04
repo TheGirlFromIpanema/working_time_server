@@ -17,3 +17,7 @@ export const ChangePassDtoSchema = Joi.object({
 export const ChangeRoleSchema = Joi.object({
     role: Joi.string().alphanum().required(),
 })
+
+export const IdQuerySchema = Joi.object({
+    id:Joi.string().required(),
+})

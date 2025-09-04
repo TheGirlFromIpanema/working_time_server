@@ -11,3 +11,13 @@ export const bodyValidation = (schema:ObjectSchema) =>
         if(error) throw new HttpError(400, error.message)
         next();
     }
+
+
+export const queryValidation = (schema:ObjectSchema) =>
+    (req:Request, res:Response, next:NextFunction) => {
+
+        if(!req.query) throw new HttpError(400, "Query required")
+        const {error} = schema.validate(req.query)
+        if(error) throw new HttpError(400, error.message)
+        next();
+    }
