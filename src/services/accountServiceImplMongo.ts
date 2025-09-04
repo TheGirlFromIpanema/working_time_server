@@ -27,13 +27,18 @@ export class AccountServiceImplMongo implements AccountingService {
     }
 
     async getAllEmployees(): Promise<SavedFiredEmployee[]> {
-        const result = await FireEmployeeModel.find().exec() as unknown as SavedFiredEmployee[]
+        const firedEmployees = await FireEmployeeModel.find().exec() as unknown as SavedFiredEmployee[];
+        const actualEmployees = await EmployeeModel.find().exec() as unknown as SavedFiredEmployee[];
+        const result = actualEmployees.concat(firedEmployees);
         return Promise.resolve(result);
     }
 
     async getEmployeeById(id: string): Promise<Employee> {
-        const result = await EmployeeModel.findById(id);
-        if (!result) throw new HttpError(404, "Employee not found");
+        let result = await EmployeeModel.findById(id);
+        if (!result) {
+            result = await FireEmployeeModel.findById(id);
+            if (!result) throw new HttpError(404, "Employee not found");
+        }
         return result as unknown as Employee;
     }
 
@@ -61,6 +66,16 @@ export class AccountServiceImplMongo implements AccountingService {
                 }, {new: true})
         if (!result) throw new HttpError(404, "Employee not found");
         return result as unknown as Employee;
+    }
+
+    async getActualEmployees() {
+        const result = await EmployeeModel.find().exec() as unknown as Employee[]
+        return Promise.resolve(result);
+    }
+
+    async getFiredEmployees() {
+        const result = await FireEmployeeModel.find().exec() as unknown as SavedFiredEmployee[]
+        return Promise.resolve(result);
     }
 }
 

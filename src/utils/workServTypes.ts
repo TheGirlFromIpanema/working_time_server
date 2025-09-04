@@ -1,9 +1,9 @@
 import e from "express";
 
 export interface AuthRequest extends e.Request{
-    userId?:number,
+    userId?:string,
     userName?:string,
-    roles?:Roles[];
+    role?:Roles;
 }
 
 export enum Roles {
@@ -11,4 +11,10 @@ export enum Roles {
     MNG = 'manager',
     HR = 'hr',
     SUP = 'supervisor'
+}
+
+export enum EmplStatus {
+    WORKING = 'working',
+    FIRED = 'fired',
+    ON_VACATION = 'on_vacation',
 }

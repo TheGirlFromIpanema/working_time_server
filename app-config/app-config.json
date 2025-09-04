@@ -1,6 +1,19 @@
 {
   "port":3700,
-  "skipRoutes" : [],
-  "pathRoles": {},
-  "checkIdRoutes": []
+  "skipRoutes" : ["POST/accounts"],
+  "pathRoles": {
+    "POST/accounts" : ["hr"],
+    "DELETE/accounts" : ["hr"],
+    "PATCH/accounts/updateEmpl" : ["crew", "manager", "hr"],
+    "PATCH/accounts/password" : ["crew", "manager", "hr"],
+    "GET/accounts/empl_id" : ["manager", "hr"],
+    "GET/accounts" : ["manager", "hr"],
+    "GET/accounts/actualEmpl" : ["manager", "hr"],
+    "GET/accounts/firedEmpl" : ["manager", "hr"],
+    "PUT/accounts/roles" : ["supervisor"]
+  },
+  "checkIdRoutes": ["PATCH/accounts/updateEmpl","PATCH/accounts/password"],
+  "baseShiftTime" : 8,
+  "restTime" : 8,
+  "maxMonthlyWorkTime" : 180
 }

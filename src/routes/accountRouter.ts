@@ -11,5 +11,7 @@ accountRouter.delete('/', controller.fireEmployee);
 accountRouter.patch('/updateEmpl', bodyValidation(EmployeeDtoSchema), controller.updateEmployee);
 accountRouter.patch('/password', bodyValidation(ChangePassDtoSchema), controller.changePassword);
 accountRouter.get('/empl_id', controller.getEmployeeById);
-accountRouter.get('/firedEmpl', controller.getAllEmployees);
+accountRouter.get('/firedEmpl', controller.getFiredEmployees);
+accountRouter.get('/actualEmpl', controller.getActualEmployees);
+accountRouter.get('/', controller.getAllEmployees);
 accountRouter.put('/roles',bodyValidation(ChangeRoleSchema),controller.setRole)

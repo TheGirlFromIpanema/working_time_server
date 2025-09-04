@@ -8,4 +8,6 @@ export interface AccountingService {
     getEmployeeById: (id: string) => Promise<Employee>;
     getAllEmployees: () => Promise<SavedFiredEmployee[]>;
     setRole: (id:string, newRole:string) => Promise<Employee>;
+    getActualEmployees: () => Promise<Employee[]>;
+    getFiredEmployees: () => Promise<SavedFiredEmployee[]>;
 }

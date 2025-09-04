@@ -2,7 +2,20 @@ import {Response, Request} from "express";
 import {AuthRequest, Roles} from "../utils/workServTypes.js";
 import {Employee, EmployeeDto} from "../model/Employee.js";
 import {convertEmployeeDtoToEmployee, getRole} from "../utils/tools.js";
-import {accountServiceMongo as accountService}  from "../services/accountServiceImplMongo.js";
+import {accountServiceMongo as accountService} from "../services/accountServiceImplMongo.js";
+import {HttpError} from "../errorHandler/HttpError.js";
+
+export let getActualEmployees = async (req: Request, res: Response) => {
+    const accounts = await accountService.getActualEmployees();
+    res.json(accounts);
+}
+
+
+export let getFiredEmployees = async (req: Request, res: Response) => {
+    const accounts = await accountService.getFiredEmployees();
+    res.json(accounts);
+}
+
 
 export const hireEmployee = async (req: Request, res: Response) => {
     const body = req.body;
@@ -23,6 +36,8 @@ export const updateEmployee = async (req: Request, res: Response) => {
 }
 export const changePassword = async (req: AuthRequest, res: Response) => {
     const {id, newPassword} = req.body;
+    if (req.userId !== id)
+        throw new HttpError(403, "You can modify only your own password");
     await accountService.changePassword(id, newPassword);
     res.send("Password changed")
 }

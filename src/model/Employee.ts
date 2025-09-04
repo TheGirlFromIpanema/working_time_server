@@ -1,4 +1,4 @@
-import {Roles} from "../utils/workServTypes.js";
+import {EmplStatus, Roles} from "../utils/workServTypes.js";
 
 export type EmployeeDto = {
     firstName: string,
@@ -14,7 +14,7 @@ export type Employee = {
     passHash: string,
     role: Roles,
     hireDate: string,
-    wagePerHour: number,
+    status: EmplStatus
 }
 
 export type SavedFiredEmployee = {
@@ -24,5 +24,5 @@ export type SavedFiredEmployee = {
     role: Roles,
     hireDate: string,
     fireDate: string,
-    wagePerHour: number,
+    status: EmplStatus
 }

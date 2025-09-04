@@ -1,11 +1,10 @@
 import {HttpError} from "../errorHandler/HttpError.js";
-import {Roles} from "./workServTypes.js";
+import {EmplStatus, Roles} from "./workServTypes.js";
 import {Employee, EmployeeDto} from "../model/Employee.js";
 import bcrypt from "bcryptjs";
 
 
 export function getRole(role: string) {
-    console.log(role);
     const employeeRole = Object.values(Roles).find(v => v === role)
     if (!employeeRole)
         throw new HttpError(400, "Wrong role");
@@ -24,7 +23,7 @@ export function convertEmployeeDtoToEmployee(dto: EmployeeDto) {
         passHash: hash,
         role: Roles.CREW,
         hireDate: new Date().toISOString(),
-        wagePerHour: 40,
+        status: EmplStatus.WORKING,
     }
 }
 
@@ -37,6 +36,6 @@ export function convertEmployeeToFireEmployee(empl: Employee) {
         role: empl.role,
         hireDate: empl.hireDate,
         fireDate: new Date().toISOString(),
-        wagePerHour: empl.wagePerHour,
+        status: EmplStatus.FIRED,
     }
 }
