@@ -1,4 +1,4 @@
-import {CrewShift} from "../model/Shift.js";
+import {CurrentCrewShift} from "../model/Shift.js";
 
 
 export interface ShiftControlService {
@@ -6,6 +6,6 @@ export interface ShiftControlService {
     finishShift: (tab_n: string) => Promise<{ tab_num:string, time:number }>;
     break: (tab_n: string, breakTime:number) => Promise<void>;
     correctShift: (tab_n_crew:string, tab_n_mng:string, start:number, finish:number, date:number) => Promise<void>;
-    getCurrentShiftStaff: () => Promise<CrewShift[]>;
+    getCurrentShiftStaff: () => Promise<CurrentCrewShift[]>;
 
 }

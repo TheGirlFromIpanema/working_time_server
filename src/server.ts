@@ -9,6 +9,7 @@ import {authenticate, skipRoutes} from "./middleware/authentication.js";
 import {accountServiceMongo} from "./services/accountServiceImplMongo.js";
 import {authorize, checkAccountById} from "./middleware/authorization.js";
 import {Roles} from "./utils/workServTypes.js";
+import {shiftRouter} from "./routes/shiftRouter.js";
 
 export const launchServer = () => {
     //=====load environments======
@@ -31,7 +32,7 @@ export const launchServer = () => {
 
     //=============Router=============
     app.use('/accounts', accountRouter)
-    // app.use('/api', workRouter);
+    app.use('/api', shiftRouter);
 
     app.use((req, res) => {
         res.status(404).send("Page not found")

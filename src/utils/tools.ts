@@ -2,7 +2,12 @@ import {HttpError} from "../errorHandler/HttpError.js";
 import {EmplStatus, Roles} from "./workServTypes.js";
 import {Employee, EmployeeDto} from "../model/Employee.js";
 import bcrypt from "bcryptjs";
+import {v4 as uuidv4} from 'uuid';
 
+
+function generateTabNumber() {
+    return uuidv4();
+}
 
 export function getRole(role: string) {
     const employeeRole = Object.values(Roles).find(v => v === role)
@@ -24,6 +29,7 @@ export function convertEmployeeDtoToEmployee(dto: EmployeeDto) {
         role: Roles.CREW,
         hireDate: new Date().toISOString(),
         status: EmplStatus.WORKING,
+        tab_num: generateTabNumber(),
     }
 }
 
@@ -37,5 +43,6 @@ export function convertEmployeeToFireEmployee(empl: Employee) {
         hireDate: empl.hireDate,
         fireDate: new Date().toISOString(),
         status: EmplStatus.FIRED,
+        tab_num: empl.tab_num
     }
 }

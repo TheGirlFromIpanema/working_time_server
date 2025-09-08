@@ -10,6 +10,7 @@ const employeeMongoSchema = new mongoose.Schema({
     role: {type: String, enum: Roles, required: true},
     hireDate: {type: String, required: true},
     status: {type: String, required: true},
+    tub_num: {type: String, required: true},
 });
 
 const fireEmployeeMongoSchema = new mongoose.Schema({
@@ -20,6 +21,7 @@ const fireEmployeeMongoSchema = new mongoose.Schema({
     hireDate: {type: String, required: true},
     fireDate: {type: String, required: true, default: null},
     status: {type: String, required: true},
+    tub_num: {type: String, required: true},
 });
 
 export const EmployeeModel = mongoose.model('Employee', employeeMongoSchema, 'employee_collection')

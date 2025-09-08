@@ -8,3 +8,11 @@ export type CrewShift = {
     correct: string | null,
     monthHours: number
 }
+
+export type CurrentCrewShift = {
+    _id: number,
+    startShift: number,
+    table_num: string,
+    breaks: number,
+    monthHours: number
+}

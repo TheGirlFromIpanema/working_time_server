@@ -14,7 +14,8 @@ export type Employee = {
     passHash: string,
     role: Roles,
     hireDate: string,
-    status: EmplStatus
+    status: EmplStatus,
+    tab_num: string,
 }
 
 export type SavedFiredEmployee = {
@@ -24,5 +25,6 @@ export type SavedFiredEmployee = {
     role: Roles,
     hireDate: string,
     fireDate: string,
-    status: EmplStatus
+    status: EmplStatus,
+    tab_num: string,
 }

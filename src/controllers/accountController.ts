@@ -1,17 +1,17 @@
 import {Response, Request} from "express";
-import {AuthRequest, Roles} from "../utils/workServTypes.js";
+import {AuthRequest} from "../utils/workServTypes.js";
 import {Employee, EmployeeDto} from "../model/Employee.js";
 import {convertEmployeeDtoToEmployee, getRole} from "../utils/tools.js";
 import {accountServiceMongo as accountService} from "../services/accountServiceImplMongo.js";
 import {HttpError} from "../errorHandler/HttpError.js";
 
-export let getActualEmployees = async (req: Request, res: Response) => {
+export const getActualEmployees = async (req: Request, res: Response) => {
     const accounts = await accountService.getActualEmployees();
     res.json(accounts);
 }
 
 
-export let getFiredEmployees = async (req: Request, res: Response) => {
+export const getFiredEmployees = async (req: Request, res: Response) => {
     const accounts = await accountService.getFiredEmployees();
     res.json(accounts);
 }
@@ -19,7 +19,7 @@ export let getFiredEmployees = async (req: Request, res: Response) => {
 
 export const hireEmployee = async (req: Request, res: Response) => {
     const body = req.body;
-    const employee: Employee = convertEmployeeDtoToEmployee(body as EmployeeDto);
+    const employee:Employee = convertEmployeeDtoToEmployee(body as EmployeeDto);
     const result = await accountService.hireEmployee(employee);
     res.status(201).send(result);
 }
