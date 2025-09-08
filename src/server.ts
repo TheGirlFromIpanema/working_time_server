@@ -18,12 +18,12 @@ export const launchServer = () => {
     app.listen(configuration.port, () => console.log(`Server runs at http://localhost:${configuration.port}`));
     const logStream = fs.createWriteStream('logs.txt', {flags: "a"});
     //=========Middleware=============
-    app.use(authenticate(accountServiceMongo));
-    app.use(skipRoutes(configuration.skipRoutes));
-    app.use(authorize(configuration.pathRoles as Record<string, Roles[]>));
+    // app.use(authenticate(accountServiceMongo));
+    // app.use(skipRoutes(configuration.skipRoutes));
+    // app.use(authorize(configuration.pathRoles as Record<string, Roles[]>));
     // app.use(requestTimeLimit());
     app.use(express.json());
-    app.use(checkAccountById(configuration.checkIdRoutes));
+    // app.use(checkAccountById(configuration.checkIdRoutes));
     app.use(morgan("dev"));
     app.use(morgan("combined", { stream: logStream,
         skip: (req, res) =>
