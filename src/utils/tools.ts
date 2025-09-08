@@ -71,8 +71,8 @@ export const findTheLastShift = (shifts: CrewShift[]) => {
 
 export const findEmployee = async (tab_num:string) => {
     const crew = await EmployeeModel.find({tab_num});
-    if (!crew)
-        return false;
+    if (crew.length === 0)
+        return null;
     return crew;
 }
 

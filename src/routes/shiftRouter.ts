@@ -1,7 +1,12 @@
 import express from "express";
-import {bodyValidation} from "../validation/bodyValidation.js";
+import {bodyValidation, queryValidation} from "../validation/bodyValidation.js";
 import * as controller from "../controllers/shiftController.js";
-import {breakSchema, correctShiftSchema, shiftSchema} from "../validation/joiSchemas/shiftSchemas.js";
+import {
+    breakSchema,
+    correctShiftSchema,
+    shiftSchema,
+    tabNumQuerySchema
+} from "../validation/joiSchemas/shiftSchemas.js";
 
 
 export const shiftRouter = express.Router();
@@ -13,3 +18,4 @@ shiftRouter.post('/break',bodyValidation(breakSchema),controller.breakTime);
 shiftRouter.patch('/correct',bodyValidation(correctShiftSchema),controller.correctShift);
 shiftRouter.get('/',controller.getCurrentShiftStaff);
 shiftRouter.get('/all',controller.getAllShifts);
+shiftRouter.get('/byTableNum',queryValidation(tabNumQuerySchema),controller.getShiftsByTabNum);

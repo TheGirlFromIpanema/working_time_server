@@ -8,4 +8,5 @@ export interface ShiftControlService {
     correctShift: (tab_n_crew:string, tab_n_mng:string, start:number, finish:number, date:number) => Promise<void>;
     getCurrentShiftStaff: () => Promise<CurrentCrewShift[]>;
     getAllShifts: () => Promise<CrewShift[]>;
+    getShiftsByTabNum: (tab_num:string) => Promise<CrewShift[]>;
 }

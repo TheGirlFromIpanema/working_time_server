@@ -20,7 +20,7 @@
 						"header": [],
 						"body": {
 							"mode": "raw",
-							"raw": "{\r\n    \"id\":\"111222\",\r\n    \"firstName\": \"Scherlock\",\r\n    \"lastName\": \"Holmes\",\r\n    \"password\": \"111222333\"\r\n}",
+							"raw": "{\r\n    \"id\":\"77777\",\r\n    \"firstName\": \"Tom\",\r\n    \"lastName\": \"Soyer\",\r\n    \"password\": \"111222333\"\r\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -363,6 +363,213 @@
 							"path": [
 								"accounts",
 								"actualEmpl"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Shifts",
+			"item": [
+				{
+					"name": "CorrectShift",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "PATCH",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n   \"tab_num_crew\":\"bebfb70b-7397-4395-ac55-c120ab0b7587\",\r\n   \"tab_num_mng\": \"d8eed1b7-93fd-47fe-8372-37013f744db7\",\r\n   \"start\": \"17573557711\",\r\n   \"finish\": \"1757355775354\",\r\n   \"date\": 1757355775352 \r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:3700/shifts/correct",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3700",
+							"path": [
+								"shifts",
+								"correct"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "StartShift",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"tab_num\": \"bebfb70b-7397-4395-ac55-c120ab0b7587\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:3700/shifts/startShift",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3700",
+							"path": [
+								"shifts",
+								"startShift"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "getCurrentShifts",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3700/shifts",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3700",
+							"path": [
+								"shifts"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "FinishShift",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"tab_num\": \"bebfb70b-7397-4395-ac55-c120ab0b7587\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:3700/shifts/finishShift",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3700",
+							"path": [
+								"shifts",
+								"finishShift"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "BreakShift",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"tab_num\": \"bebfb70b-7397-4395-ac55-c120ab0b7587\",\r\n    \"breakTime\": \"30\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:3700/shifts/break",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3700",
+							"path": [
+								"shifts",
+								"break"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "getAllShifts",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3700/shifts/all",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3700",
+							"path": [
+								"shifts",
+								"all"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "getShiftsByTableNum",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3700/shifts/byTableNum?tab_num=8a11d125-af0d-4a0c-8a96-6589beafc324",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3700",
+							"path": [
+								"shifts",
+								"byTableNum"
+							],
+							"query": [
+								{
+									"key": "tab_num",
+									"value": "8a11d125-af0d-4a0c-8a96-6589beafc324"
+								}
 							]
 						}
 					},

@@ -1,6 +1,12 @@
 import {Request, Response} from "express";
 import {shiftServiceMongo as shiftService} from "../services/shiftServiceImplMongo.js";
 
+export const getShiftsByTabNum  = async (req: Request, res: Response) => {
+    const result = await shiftService.getShiftsByTabNum(req.query.tab_num as string);
+    res.send(result);
+}
+
+
 export const getAllShifts = async (req: Request, res: Response) => {
     const result = await shiftService.getAllShifts();
     res.send(result);

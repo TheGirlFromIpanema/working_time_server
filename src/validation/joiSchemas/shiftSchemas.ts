@@ -17,3 +17,7 @@ export const correctShiftSchema = Joi.object({
     finish:Joi.number().required(),
     date:Joi.number().required(),
 })
+
+export const tabNumQuerySchema = Joi.object({
+    tab_num:Joi.string().required(),
+})
