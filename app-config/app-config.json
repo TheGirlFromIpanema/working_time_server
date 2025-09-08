@@ -14,7 +14,7 @@
   },
   "checkIdRoutes": ["PATCH/accounts/updateEmpl","PATCH/accounts/password"],
   "baseShiftTime" : 8,
-  "restTime" : 8,
+  "restTime" : 0,
   "maxMonthlyWorkTime" : 180,
   "reqLimit": 3
 }

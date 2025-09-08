@@ -3,6 +3,8 @@ import {EmplStatus, Roles} from "./workServTypes.js";
 import {Employee, EmployeeDto} from "../model/Employee.js";
 import bcrypt from "bcryptjs";
 import {v4 as uuidv4} from 'uuid';
+import {CrewShift} from "../model/Shift.js";
+import {EmployeeModel} from "../model/EmployeeMongooseModel.js";
 
 
 function generateTabNumber() {
@@ -46,3 +48,45 @@ export function convertEmployeeToFireEmployee(empl: Employee) {
         tab_num: empl.tab_num
     }
 }
+
+export const getRandomNumber = (start:number, finish:number) => {
+    return Math.trunc(Math.random() * (finish - start) + start);
+}
+
+export const findTheLastShift = (shifts: CrewShift[]) => {
+    if (!shifts.length) return null;
+
+    const now = Date.now();
+
+    return shifts.reduce((closest, current) => {
+        const closestTime = closest.finishShift ?? closest.startShift;
+        const currentTime = current.finishShift ?? current.startShift;
+
+        const diffClosest = Math.abs(now - closestTime);
+        const diffCurrent = Math.abs(now - currentTime);
+
+        return diffCurrent < diffClosest ? current : closest;
+    });
+}
+
+export const findEmployee = async (tab_num:string) => {
+    const crew = await EmployeeModel.find({tab_num});
+    if (!crew)
+        return false;
+    return crew;
+}
+
+export const closeShift = (shift: CrewShift) => {
+    shift.finishShift = new Date().getTime();
+    shift.shiftDuration = (shift.finishShift - shift.startShift) / 3600000;
+    shift.monthHours = shift.monthHours + shift.shiftDuration;
+    return shift;
+}
+
+export const findShiftByDate = (date: number, shifts: CrewShift[]): CrewShift | null => {
+    return shifts.find(shift => {
+        const start = shift.startShift;
+        const finish = shift.finishShift ?? Infinity;
+        return start <= date && date <= finish;
+    }) || null;
+};

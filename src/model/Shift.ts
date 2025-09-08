@@ -2,7 +2,7 @@ export type CrewShift = {
     _id: number,
     startShift: number,
     finishShift: number | null,
-    table_num: string,
+    tab_num: string,
     shiftDuration: number,
     breaks: number,
     correct: string | null,
@@ -12,7 +12,7 @@ export type CrewShift = {
 export type CurrentCrewShift = {
     _id: number,
     startShift: number,
-    table_num: string,
+    tab_num: string,
     breaks: number,
     monthHours: number
 }

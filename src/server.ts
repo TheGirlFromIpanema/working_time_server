@@ -32,7 +32,7 @@ export const launchServer = () => {
 
     //=============Router=============
     app.use('/accounts', accountRouter)
-    app.use('/api', shiftRouter);
+    app.use('/shifts', shiftRouter);
 
     app.use((req, res) => {
         res.status(404).send("Page not found")

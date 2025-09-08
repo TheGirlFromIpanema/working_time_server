@@ -10,5 +10,6 @@ export const shiftRouter = express.Router();
 shiftRouter.post('/startShift',bodyValidation(shiftSchema),controller.startShift);
 shiftRouter.post('/finishShift',bodyValidation(shiftSchema),controller.finishShift);
 shiftRouter.post('/break',bodyValidation(breakSchema),controller.breakTime);
-shiftRouter.patch('/break',bodyValidation(correctShiftSchema),controller.correctShift);
-shiftRouter.get('/break',controller.getCurrentShiftStaff);
+shiftRouter.patch('/correct',bodyValidation(correctShiftSchema),controller.correctShift);
+shiftRouter.get('/',controller.getCurrentShiftStaff);
+shiftRouter.get('/all',controller.getAllShifts);
